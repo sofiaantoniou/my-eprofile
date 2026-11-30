@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sofia Antoniou university e-profile website" />
+  <title>Sofia Antoniou | University E-Profile</title>
+
+  <style>
+    :root {
+      --ink: #2a1f2d;
+      --muted: #685d6d;
+      --pink: #d98cad;
+      --pink-dark: #b95f88;
+      --pink-soft: #fdf1f6;
+      --pink-faint: #f9e8f0;
+      --white: #ffffff;
+      --line: #f1e1ea;
+      --lavender: #f5edf8;
+      --shadow: 0 18px 40px rgba(74, 45, 58, 0.07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fffafc;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 250, 252, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(241, 226, 234, 0.9);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .brand span {
+      color: var(--pink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--pink-dark);
+    }
+
+    .nav-links .nav-contact {
+      background: var(--ink);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+
+    .nav-links .nav-contact:hover {
+      background: var(--pink-dark);
+      color: white;
+    }
+
+    .menu-button {
+      display: none;
+      background: var(--pink-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 90px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 540px;
+      height: 540px;
+      right: -150px;
+      top: -180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 140, 174, 0.18), rgba(217, 140, 174, 0));
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid #f0d5e3;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.06em;
+      font-weight: 700;
+      max-width: 700px;
+    }
+
+    h1 em {
+      color: var(--pink-dark);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      background: var(--pink);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--pink-dark);
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .button.secondary:hover {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+
+    .profile-card {
+      width: min(100%, 340px);
+      justify-self: center;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-art {
+      min-height: 360px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f8dfe9, #f7ecff 60%, #fdf2f8);
+    }
+
+    .monogram {
+      width: 170px;
+      height: 170px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.85);
+      color: var(--pink-dark);
+      font-size: 4rem;
+      font-weight: 700;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .card-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 4px 2px;
+    }
+
+    .card-caption strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .card-caption small {
+      color: var(--muted);
+    }
+
+    .sparkle {
+      color: var(--pink);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 12px 0 10px;
+      font-size: clamp(2.3rem, 4vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.05em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(74, 45, 58, 0.03);
+    }
+
+    .panel h3 {
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .quick-facts {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .quick-facts li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .fact-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: var(--pink-soft);
+      border-radius: 10px;
+      color: var(--pink-dark);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .quick-facts strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .quick-facts span:last-child {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .education {
+      background: #fff3f7;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      max-width: 860px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid #f3dfe8;
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+
+    .timeline-date {
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 5px;
+      font-size: 1.04rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .gallery-section {
+      background: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+   
+
+    .gallery-card {
+      margin: 0;
+      border-radius: 16px;
+      background: white;
+      overflow: hidden;
+          }
+
+    .gallery-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card figcaption {
+      padding: 8px 12px;
+            font-size: 0.92rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-button {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      color: var(--muted);
+      padding: 8px 14px;
+      font: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      background: var(--pink);
+      color: white;
+      border-color: var(--pink);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card[hidden] {
+      display: none;
+    }
+
+    .project-type {
+      display: inline-block;
+      margin-bottom: 12px;
+      background: var(--lavender);
+      color: #6d5d8d;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+    }
+
+    .project-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid #f1d6e3;
+      color: #745b6f;
+      font-size: 0.9rem;
+    }
+
+    .contact {
+      background: var(--ink);
+      color: white;
+      padding: 72px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+      align-items: start;
+    }
+
+    .contact .eyebrow {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #ffd7e8;
+    }
+
+    .contact h2 {
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      margin: 14px 0 12px;
+    }
+
+    .contact-copy {
+      color: #dac7d5;
+      margin: 0;
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .email-link {
+      color: #ffd7e8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .copy-button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .contact-form {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-form label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f4dfe7;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      margin-top: 5px;
+      background: rgba(255,255,255,0.96);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font: inherit;
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-form .button {
+      justify-self: start;
+      margin-top: 4px;
+    }
+
+    footer {
+      background: #241b26;
+      color: #d1becb;
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 0.85rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 30px, 1120px);
+      }
+
+      .menu-button {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(255, 250, 252, 0.97);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 20px 18px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        padding: 10px 0;
+      }
+
+      .nav-links .nav-contact {
+        text-align: center;
+        margin-top: 4px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .gallery-card img {
+        height: 260px;
+      }
+}
+[data-filter="all"]{
+display: none;
+} 
+.profile-art img{
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: inherit;
+}
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">Sofia Antoniou<span>.</span></a>
+
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#work">Projects</a>
+        <a href="#contact" class="nav-contact">Get in touch</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid container">
+        <div>
+          <span class="eyebrow">Student • Creative • Visual thinker</span>
+          <h1>Hello, I’m <em>Sofia Antoniou</em>.</h1>
+          <p class="hero-copy">
+            I'm studying Data Science for Economics, combining Statistics, coding and Economic thinking to solve real-world problems. I enjoy finding patterns in data and 
+communicating what they mean in a clear, practical way.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="#gallery">View gallery</a>
+            <a class="button secondary" href="#contact">Say hello</a>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-art">
+            <img src="sofpic.jpeg" alt="Sofia Antoniou">
+          </div>
+
+          <div class="card-caption">
+            <div>
+              <strong>Sofia Antoniou</strong>
+                         </div>
+            <span class="sparkle">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">About me</span>
+          <h2>An eye for detail. A mind for data.</h2>
+          <p> Creative, curious and always learning
+             </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel reveal">
+            <h3>My story</h3>
+            <p> Driven by ideas, grounded in detail. My background in Economics and Programming sparked my interest in how analytical thinking, technology and problem-solving connect. Working in Visual Merchandising added a creative side and taught me why presentation and small things matter. I like learning new things, hearing different perspectives and stepping outside of my comfort zone. Whatever comes next, i want to keep growing, combine my interests and turn new ideas into meaningful experiences.              
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Quick facts</h3>
+            <ul class="quick-facts">
+              <li>
+                <span class="fact-icon">🎓</span>
+                <span>
+                  <strong>Studying</strong>
+                  <span>BSc in Data Science For Economics</span>
+                </span>
+              </li>
+              <li>
+                <span class="fact-icon">📍</span>
+                <span>
+                  <strong>Based in</strong>
+                  <span>Limassol,Cyprus</span>
+                </span>
+              </li>
+              <li>
+                <span class="fact-icon">🔎</span>
+                <span>
+                  <strong>Focus</strong>
+                  <span>Data, details, branding, customer experience</span>
+                </span>
+              </li>
+              <li>
+                <span class="fact-icon">🌿</span>
+                <span>
+                  <strong>Currently exploring</strong>
+                  <span>Visual merchandising, storytelling, retail strategy</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Education</span>
+          <h2>Academic journey & experience</h2>
+          <p>
+            My studies and experiences have shaped the way I approach communication, teamwork, and practical creativity.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2026-Present</div>
+            <div>
+              <h3>BSc in Data Science and Economics, Cyprus University of Technology</h3>
+              <p>Limassol, Cyprus • Focus areas: Data Analysis, economics and Statistics</p>
+            </div>
+          </article>
+
+<article class="timeline-item reveal">
+<div class="timeline-date">2025-Present</div>
+<div class="timeline-content">
+<h3>Visual Merchandiser, Sneaker10</h3>
+<p>Limassol, Cyprus • Focus areas: Window displays, store layout, product presentation</p>
+</div>
+</article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2022-2025</div>
+            <div>
+              <h3>Laniteio Lyceum</h3>
+              <p> Main field of study: Economics with a selected elective course of Computer Science</p>
+            </div>
+          </article>
+
+          
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Gallery</span>
+          <h2>Life, friends, and work.</h2>
+          <p>
+            A closer look at the moments and environments that shape my creativity and professional interests.
+          </p>
+        </div>
+
+        <div class="filters reveal" aria-label="Gallery filters">
+ <button class= "filter-button" data-filter="all" aria-pressed="false">All</button>
+<button class= "filter-button active" data-filter="Life In Frames" aria-pressed="true">Life In Frames</button>
+<button class= "filter-button" data-filter="Beyond The Classroom" aria-pressed="false">Beyond The Classroom</button>
+<button class= "filter-button" data-filter="Visual merchandising" aria-pressed="false"> Visual merchandising</button>     
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card reveal" data-category="Life In Frames">
+            <img src="lifeinframes/museum.jpeg" alt="university friends">
+            <figcaption>Crete in marble</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Life In Frames">
+            <img src="lifeinframes/museum2.jpeg" alt="university friends">
+            <figcaption>Sculpture gallery at an archaeological museum in Crete</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Life In Frames">
+            <img src="lifeinframes/ierapetra.jpeg" alt="university friends">
+            <figcaption>sunny day, perfect for outside activities</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Life In Frames">
+            <img src="lifeinframes/outside.jpeg" alt="university friends">
+            <figcaption>Market nights</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Life In Frames">
+            <img src="lifeinframes/omodos.jpeg" alt="university friends">
+            <figcaption>A daytrip to Omodos village</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Life In Frames">
+            <img src="lifeinframes/sea.jpeg" alt="university friends">
+            <figcaption>Balance beyond the classroom</figcaption>
+            </figure>
+
+
+
+
+
+            <figure class="gallery-card reveal" data-category="Beyond The Classroom">
+              <img src="imagesfriends/antriana.jpeg" alt="Outside university life" />
+              <figcaption>Daytrip to the mountains</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Beyond The Classroom">
+              <img src="imagesfriends/bella.jpeg" alt="Outside university life" />
+              <figcaption>Night out in Limassol</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Beyond The Classroom">
+              <img src="imagesfriends/Anna.jpeg" alt="Outside university life" />
+              <figcaption>Catching up with a friend</figcaption>
+            </figure>  
+
+
+<figure class="gallery-card reveal" data-category="Beyond The Classroom">
+              <img src="imagesfriends/aria.jpeg" alt="Outside university life" />
+              <figcaption>Erasmus in Ierapetra, Crete</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Beyond The Classroom">
+              <img src="imagesfriends/greece.jpeg" alt="Outside university life" />
+              <figcaption>A weekend in Thessaloniki, Greece</figcaption>
+            </figure>
+ 
+<figure class="gallery-card reveal" data-category="Beyond The Classroom">
+              <img src="imagesfriends/can.jpeg" alt="Outside university life" />
+              <figcaption>Breast cancer awareness month in High school</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/dickies.jpeg" alt="Visual merchandising display" />
+              <figcaption>Store display styling • Dickies </figcaption>
+            </figure> 
+
+<figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/carhartt.jpeg" alt="Visual merchandising display" />
+              <figcaption>Store display styling • Carhartt</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/black.jpeg" alt="Visual merchandising display" />
+              <figcaption>Store display styling • Color matching</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/koukles.jpeg" alt="Visual merchandising display" />
+              <figcaption>Visual merchandising • Manequins, outfit: Adidas</figcaption>
+            </figure>
+
+
+<figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/nike.jpeg" alt="Visual merchandising display" />
+              <figcaption>Visual merchandising • Manequins, outfit: Nike x Jordan</figcaption>
+            </figure>
+
+<figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/adidas.jpeg" alt="Visual merchandising display" />
+              <figcaption>Store display styling • Adidas</figcaption>
+            </figure>
+
+
+
+
+            <figure class="gallery-card reveal" data-category="Visual merchandising">
+              <img src="vm/adidaskoukla.jpeg" alt="Visual merchandising display" />
+              <figcaption>Visual merchandising • Manequins, outfit: Adidas Lifestyle</figcaption>
+            </figure>
+          </div>
+
+          
+                  </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Selected work</span>
+          <h2>Projects and retail experiences.</h2>
+          <p>
+            My work reflects a balance of strategy, creativity, and customer-focused thinking.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <span class="project-type">Visual</span>
+            <h3>Display Design</h3>
+            <p>
+              Designed visually appealing clothing presentations to attract attention and highlight key product features.
+            </p>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="project-type">Brand Messaging</span>
+            <h3>Client Interaction</h3>
+            <p>
+              Presented products in a way that matched the store's style and story
+            </p>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="project-type">Analysis</span>
+            <h3>Data & Trends</h3>
+            <p>
+             Used sales patterns to decide what to highlight 
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#fff3f7;">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Skills</span>
+          <h2>Strengths and interests</h2>
+          <p>
+            These are the qualities I bring to my work, studies, and collaborations.
+          </p>
+        </div>
+
+        <div class="skills-wrap reveal">
+          <span class="skill">Research</span>
+          <span class="skill">Writing</span>
+          <span class="skill">Communication</span>
+          <span class="skill">Teamwork</span>
+          <span class="skill">Microsoft Excel</span>
+          <span class="skill">PowerPoint</span>
+          <span class="skill">Brand storytelling</span>
+          <span class="skill">Problem solving</span>
+          <span class="skill">Presentation skills</span>
+          <span class="skill">Market analysis</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Let’s connect</span>
+          <h2>Have an opportunity or idea?</h2>
+          <p class="contact-copy">
+            Questions, ideas or a chance to work together? I'd love to hear from you.
+          </p>
+
+          <div class="email-row">
+            <a class="email-link" href="mailto:santoniou2007@gmail.com">santoniou2007@gmail.com</a>
+            <button class="copy-button" type="button" id="copyEmail">Copy email</button>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <label>
+            Your name
+            <input name="name" type="text" placeholder="Your full name" required />
+          </label>
+
+          <label>
+            Your email
+            <input name="email" type="email" placeholder="you@example.com" required />
+          </label>
+
+          <label>
+            Message
+            <textarea name="message" placeholder="Write your message here..." required></textarea>
+          </label>
+
+          <button class="button" type="submit">Send email</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Sofia Antoniou • Made with GitHub
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuButton && navLinks) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const galleryCards = document.querySelectorAll(".gallery-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+
+
+
+        galleryCards.forEach(card => {
+          const category = card.dataset.category;
+          card.style.display = filter === "all" || category === filter ? "block" : "none";
+        });
+      });
+    }); 
+
+
+    const emailButton = document.getElementById("copyEmail");
+    if (emailButton) {
+      emailButton.addEventListener("click", async () => {
+        const email = "sofia.antoniou@email.com";
+        try {
+          await navigator.clipboard.writeText(email);
+          emailButton.textContent = "Copied!";
+        } catch {
+          emailButton.textContent = email;
+        }
+
+        setTimeout(() => {
+          emailButton.textContent = "Copy email";
+        }, 1500);
+      });
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const form = new FormData(event.currentTarget);
+      const name = form.get("name");
+      const email = form.get("email");
+      const message = form.get("message");
+
+      const subject = encodeURIComponent(`Website message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+      const address = "sofia.antoniou@email.com";
+
+      window.location.href = `mailto:${address}?subject=${subject}&body=${body}`;
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+document.querySelector(".filter-button.active").click();
+  </script>
+</body>
+</html>
